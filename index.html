@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Water Seven — Agua potable para todos</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231a3a5c'/><text y='22' x='6' font-size='18'>💧</text></svg>"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="logo-icon">💧</div>
+    Water Seven
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="comunidad.html">Comunidad</a></li>
+    <li><a href="chat.html">Chat</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="login.html"    class="btn btn-outline">Iniciar sesión</a>
+    <a href="register.html" class="btn btn-primary">Registrarse</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<main class="page-wrapper">
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Agua potable para todos
+      </div>
+
+      <h1 class="hero-title">
+        El agua es un<br>
+        <span class="accent">derecho,</span><br>
+        no un privilegio
+      </h1>
+
+      <p class="hero-desc">
+        Water Seven localiza fuentes de agua potable, guía su purificación
+        y conecta comunidades rurales con los recursos que necesitan.
+        Funciona online &amp; offline.
+      </p>
+
+      <div class="hero-actions">
+        <a href="comunidad.html" class="btn btn-primary btn-lg">
+          💧 Encontrar agua cercana
+        </a>
+        <button class="btn btn-secondary btn-lg" onclick="openDemo()">
+          ▶ Ver demo
+        </button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number">200M</span>
+          <span class="stat-label">Sin acceso a agua segura</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">500M</span>
+          <span class="stat-label">Sin saneamiento básico</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">1.4M</span>
+          <span class="stat-label">Vidas rescatables al año</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="phone-mockup">
+        <div class="phone-screen">
+          <div class="map-placeholder">
+            <div class="map-grid"></div>
+            <div class="map-pins">
+              <div class="pin pin-blue"></div>
+              <div class="pin pin-green"></div>
+              <div class="pin pin-amber"></div>
+            </div>
+            <div class="map-card">
+              <div class="map-card-title">Manantial El Pedrón</div>
+              <div class="map-card-sub">✓ Potable · 1.2 km · Comunidad #47</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="floating-badge floating-badge-1">
+        <span class="badge-dot"></span> Nueva fuente verificada
+      </div>
+      <div class="floating-badge floating-badge-2">
+        <span class="badge-dot warn"></span> Alerta: zona norte
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" style="background:white;">
+    <div class="section-label">¿Qué hacemos?</div>
+    <h2 class="section-title">Todo lo que necesitas<br>para el agua limpia</h2>
+    <p class="section-subtitle">
+      Una plataforma pensada para comunidades rurales con conectividad limitada.
+      Simple, accesible, vital.
+    </p>
+
+    <div class="features-grid">
+      <div class="feature-card animate-in stagger-1">
+        <div class="feature-icon icon-blue">🗺️</div>
+        <h3 class="feature-title">Geolocalización interactiva</h3>
+        <p class="feature-desc">Encuentra fuentes de agua potable cerca de ti en tiempo real, con indicaciones precisas y rutas accesibles incluso sin internet.</p>
+      </div>
+
+      <div class="feature-card animate-in stagger-2">
+        <div class="feature-icon icon-green">🧪</div>
+        <h3 class="feature-title">Control de potabilidad</h3>
+        <p class="feature-desc">Guías visuales paso a paso para verificar y purificar agua de cualquier fuente. Resultados comprensibles para toda la familia.</p>
+      </div>
+
+      <div class="feature-card animate-in stagger-3">
+        <div class="feature-icon icon-amber">🔔</div>
+        <h3 class="feature-title">Alertas comunitarias</h3>
+        <p class="feature-desc">Recibe y envía reportes sobre sequías, contaminación o nuevas fuentes. Información en tiempo real desde tu comunidad.</p>
+      </div>
+
+      <div class="feature-card animate-in stagger-4">
+        <div class="feature-icon icon-navy">🎙️</div>
+        <h3 class="feature-title">Reconocimiento de voz</h3>
+        <p class="feature-desc">Accesibilidad total: reporta una fuente o alerta usando solo tu voz. Diseñado para personas de cualquier nivel de alfabetización digital.</p>
+      </div>
+
+      <div class="feature-card animate-in stagger-5">
+        <div class="feature-icon icon-blue">📡</div>
+        <h3 class="feature-title">Modo offline</h3>
+        <p class="feature-desc">Descarga mapas y guías para usarlos sin conexión. Perfecto para veredas y zonas rurales con señal intermitente.</p>
+      </div>
+
+      <div class="feature-card animate-in stagger-1">
+        <div class="feature-icon icon-green">🤝</div>
+        <h3 class="feature-title">Red comunitaria</h3>
+        <p class="feature-desc">Conecta con vecinos, líderes comunitarios y entidades que trabajan por el derecho al agua. Juntos somos más fuertes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="section" style="background: linear-gradient(135deg, var(--navy) 0%, #0d2440 100%); color:white; text-align:center;">
+    <div style="max-width:560px; margin:0 auto;">
+      <div class="section-label" style="color:var(--blue-light);">Únete hoy</div>
+      <h2 class="section-title" style="color:white;">El cambio comienza<br>con una gota</h2>
+      <p class="section-subtitle" style="color:rgba(255,255,255,.7); max-width:100%; margin-bottom:36px;">
+        Registra tu comunidad, reporta fuentes y ayuda a que el agua llegue a quienes más la necesitan.
+      </p>
+      <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+        <a href="register.html" class="btn btn-primary btn-lg" style="background:linear-gradient(135deg,var(--blue),var(--blue-light));">
+          Crear cuenta gratis
+        </a>
+        <a href="comunidad.html" class="btn btn-lg" style="background:rgba(255,255,255,.1); color:white; border:1.5px solid rgba(255,255,255,.25);">
+          Ver comunidad
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-brand" style="color:white;">
+          <div class="logo-icon">💧</div> Water Seven
+        </div>
+        <p>Localizamos fuentes de agua potable y conectamos comunidades rurales con los recursos que necesitan.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Plataforma</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="comunidad.html">Comunidad</a></li>
+          <li><a href="chat.html">Chat</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Cuenta</h4>
+        <ul>
+          <li><a href="login.html">Iniciar sesión</a></li>
+          <li><a href="register.html">Registrarse</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="#">info@waterseven.co</a></li>
+          <li><a href="#">+57 300 000 0000</a></li>
+          <li><a href="#">Colombia</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Water Seven. Todos los derechos reservados.</span>
+      <span>Hecho con 💧 para las comunidades rurales</span>
+    </div>
+  </footer>
+</main>
+
+<!-- DEMO MODAL -->
+<div id="demoModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:3000; align-items:center; justify-content:center; backdrop-filter:blur(4px);">
+  <div style="background:white; border-radius:20px; padding:40px; max-width:480px; width:90%; text-align:center; animation:fadeSlideUp .35s ease;">
+    <div style="font-size:3rem; margin-bottom:16px;">💧</div>
+    <h2 style="font-family:'Sora',sans-serif; color:var(--navy); margin-bottom:10px;">Demo de Water Seven</h2>
+    <p style="color:var(--gray-500); line-height:1.7; margin-bottom:28px;">
+      Explora las páginas del proyecto para ver el diseño completo:<br>
+      <strong>Inicio · Comunidad · Chat · Login · Registro</strong>
+    </p>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <a href="comunidad.html" class="btn btn-primary btn-block">Ver Comunidad</a>
+      <a href="chat.html" class="btn btn-secondary btn-block">Abrir Chat</a>
+      <button class="btn btn-secondary btn-block" onclick="closeDemo()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+  /* Demo modal */
+  function openDemo() {
+    document.getElementById('demoModal').style.display = 'flex';
+  }
+  function closeDemo() {
+    document.getElementById('demoModal').style.display = 'none';
+  }
+  document.getElementById('demoModal').addEventListener('click', function(e) {
+    if(e.target === this) closeDemo();
+  });
+
+  /* Toast helper */
+  function showToast(msg, type = 'success') {
+    const c = document.getElementById('toastContainer');
+    const icons = { success:'✅', warn:'⚠️', error:'❌' };
+    const t = document.createElement('div');
+    t.className = `toast ${type === 'warn' ? 'warn' : type === 'error' ? 'error' : ''}`;
+    t.innerHTML = `<span>${icons[type]||'ℹ️'}</span> ${msg}`;
+    c.appendChild(t);
+    setTimeout(() => t.remove(), 4000);
+  }
+
+  /* Animate on scroll */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.feature-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    observer.observe(el);
+  });
+
+  /* Simulate welcome toast */
+  setTimeout(() => showToast('¡Bienvenido a Water Seven! 💧'), 1500);
+</script>
+</body>
+</html>

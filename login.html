@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Iniciar sesión — Water Seven</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="auth.css"/>
+</head>
+<body>
+
+<!-- MINI NAV -->
+<nav class="auth-navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="logo-icon">💧</div>
+    Water Seven
+  </a>
+  <a href="register.html" class="btn btn-outline" style="font-size:.86rem;">¿No tienes cuenta? Regístrate</a>
+</nav>
+
+<main class="auth-page">
+
+  <!-- VISUAL PANEL -->
+  <div class="auth-visual">
+    <div class="auth-visual-content">
+      <div class="auth-logo">💧</div>
+      <h2>El agua es un<br><span class="accent">derecho</span></h2>
+      <p>Accede a tu cuenta y conecta con tu comunidad para proteger el recurso más importante de todos.</p>
+
+      <div class="auth-features">
+        <div class="auth-feat">
+          <span class="auth-feat-icon">🗺️</span>
+          <div class="auth-feat-text">
+            <strong>Mapa en tiempo real</strong>
+            Visualiza fuentes verificadas cerca de ti
+          </div>
+        </div>
+        <div class="auth-feat">
+          <span class="auth-feat-icon">🔔</span>
+          <div class="auth-feat-text">
+            <strong>Alertas comunitarias</strong>
+            Recibe notificaciones de tu zona
+          </div>
+        </div>
+        <div class="auth-feat">
+          <span class="auth-feat-icon">🧪</span>
+          <div class="auth-feat-text">
+            <strong>Control de calidad</strong>
+            Verifica y reporta la potabilidad
+          </div>
+        </div>
+        <div class="auth-feat">
+          <span class="auth-feat-icon">📡</span>
+          <div class="auth-feat-text">
+            <strong>Modo offline</strong>
+            Funciona sin conexión a internet
+          </div>
+        </div>
+      </div>
+
+      <!-- STATS VISUAL -->
+      <div class="auth-stats">
+        <div class="auth-stat">
+          <span class="auth-stat-num">128</span>
+          <span class="auth-stat-label">Miembros</span>
+        </div>
+        <div class="auth-stat-divider"></div>
+        <div class="auth-stat">
+          <span class="auth-stat-num">24</span>
+          <span class="auth-stat-label">Fuentes</span>
+        </div>
+        <div class="auth-stat-divider"></div>
+        <div class="auth-stat">
+          <span class="auth-stat-num">15</span>
+          <span class="auth-stat-label">Alertas</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DECORATIVE WAVES -->
+    <div class="wave-decor wave-1"></div>
+    <div class="wave-decor wave-2"></div>
+  </div>
+
+  <!-- FORM PANEL -->
+  <div class="auth-form-panel">
+    <div class="auth-form-box">
+
+      <div class="auth-form-top">
+        <h1>Iniciar sesión</h1>
+        <p class="auth-sub">
+          ¿No tienes cuenta? <a href="register.html">Regístrate gratis</a>
+        </p>
+      </div>
+
+      <form class="auth-form" onsubmit="handleLogin(event)">
+
+        <div class="form-group">
+          <label class="form-label" for="email">Correo electrónico</label>
+          <div class="input-wrapper">
+            <span class="input-icon">✉️</span>
+            <input
+              class="form-input input-with-icon"
+              id="email"
+              type="email"
+              placeholder="jheison@ejemplo.com"
+              required
+              autocomplete="email"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Contraseña</label>
+          <div class="input-wrapper">
+            <span class="input-icon">🔒</span>
+            <input
+              class="form-input input-with-icon"
+              id="password"
+              type="password"
+              placeholder="••••••••••"
+              required
+              autocomplete="current-password"
+            />
+            <button type="button" class="input-toggle" id="togglePass" onclick="togglePassword('password','togglePass')">👁️</button>
+          </div>
+        </div>
+
+        <div class="form-row-inline">
+          <label class="checkbox-label">
+            <input type="checkbox" id="rememberMe" class="checkbox"/>
+            <span class="checkbox-custom"></span>
+            Recordarme
+          </label>
+          <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="loginBtn">
+          <span id="loginText">Ingresar a mi cuenta</span>
+          <span id="loginSpinner" style="display:none;">⏳</span>
+        </button>
+
+      </form>
+
+      <div class="divider">
+        <span>o continúa con</span>
+      </div>
+
+      <div class="social-btns">
+        <button class="btn-social" onclick="socialLogin('Google')">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.29-8.16 2.29-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          Google
+        </button>
+        <button class="btn-social" onclick="socialLogin('Facebook')">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#1877F2" d="M48 24C48 10.74 37.26 0 24 0S0 10.74 0 24c0 11.98 8.78 21.9 20.25 23.71V30.94h-6.1V24h6.1v-5.29c0-6.02 3.58-9.34 9.07-9.34 2.63 0 5.38.47 5.38.47v5.92h-3.03c-2.98 0-3.91 1.85-3.91 3.75V24h6.66l-1.07 6.94h-5.59v16.77C39.22 45.9 48 35.98 48 24z"/></svg>
+          Facebook
+        </button>
+      </div>
+
+      <p class="auth-terms">
+        Al iniciar sesión aceptas nuestros
+        <a href="#">Términos de servicio</a> y
+        <a href="#">Política de privacidad</a>
+      </p>
+
+    </div>
+  </div>
+
+</main>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+  function handleLogin(e) {
+    e.preventDefault();
+    const email = document.getElementById('email').value;
+    const pass  = document.getElementById('password').value;
+    const btn   = document.getElementById('loginBtn');
+    const text  = document.getElementById('loginText');
+    const spin  = document.getElementById('loginSpinner');
+
+    // UI loading state
+    btn.disabled = true;
+    text.style.display = 'none';
+    spin.style.display = 'inline';
+
+    setTimeout(() => {
+      btn.disabled = false;
+      text.style.display = 'inline';
+      spin.style.display = 'none';
+
+      if(email && pass.length >= 6) {
+        showToast('¡Sesión iniciada correctamente! Redirigiendo... 💧');
+        setTimeout(() => window.location.href = 'index.html', 1600);
+      } else {
+        showToast('Contraseña debe tener al menos 6 caracteres', 'error');
+      }
+    }, 1400);
+  }
+
+  function togglePassword(inputId, btnId) {
+    const input = document.getElementById(inputId);
+    const btn   = document.getElementById(btnId);
+    if(input.type === 'password') {
+      input.type = 'text';
+      btn.textContent = '🙈';
+    } else {
+      input.type = 'password';
+      btn.textContent = '👁️';
+    }
+  }
+
+  function socialLogin(provider) {
+    showToast(`Conectando con ${provider}... 🔗`);
+    setTimeout(() => {
+      showToast('Inicio de sesión exitoso 💧');
+      setTimeout(() => window.location.href = 'index.html', 1200);
+    }, 1500);
+  }
+
+  function showToast(msg, type='success') {
+    const c = document.getElementById('toastContainer');
+    const t = document.createElement('div');
+    t.className = `toast ${type === 'error' ? 'error' : ''}`;
+    t.innerHTML = `<span>${type==='error'?'❌':'✅'}</span> ${msg}`;
+    c.appendChild(t);
+    setTimeout(() => t.remove(), 4000);
+  }
+</script>
+</body>
+</html>

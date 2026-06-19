@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chat — Water Seven</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="chat.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="logo-icon">💧</div>
+    Water Seven
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="comunidad.html">Comunidad</a></li>
+    <li><a href="chat.html" class="active-link">Chat</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="login.html" class="btn btn-outline">Iniciar sesión</a>
+    <a href="register.html" class="btn btn-primary">Registrarse</a>
+  </div>
+</nav>
+
+<main class="page-wrapper chat-wrapper">
+  <div class="chat-layout">
+
+    <!-- SIDEBAR IZQUIERDO -->
+    <div class="chat-sidebar">
+      <div class="chat-sidebar-header">
+        <h2>💬 Mensajes</h2>
+        <button class="icon-btn icon-btn-ghost" title="Nuevo chat" onclick="showToast('Función en desarrollo 🚀')">✏️</button>
+      </div>
+
+      <div class="chat-search">
+        <input type="text" placeholder="🔍 Buscar conversación..." id="searchInput" oninput="searchChats(this.value)"/>
+      </div>
+
+      <!-- TABS -->
+      <div class="chat-tabs">
+        <button class="chat-tab active" data-tab="all">Todos</button>
+        <button class="chat-tab" data-tab="groups">Grupos</button>
+        <button class="chat-tab" data-tab="direct">Directos</button>
+      </div>
+
+      <div class="chat-list" id="chatList">
+
+        <div class="chat-item active" onclick="selectChat(this, 'Comunidad Vereda El Progreso', 'group')" data-type="groups">
+          <div class="avatar" style="background:linear-gradient(135deg,var(--blue),var(--navy)); font-size:.9rem;">🏘️</div>
+          <div class="chat-item-info">
+            <div class="chat-item-name">Comunidad Vereda El Progreso</div>
+            <div class="chat-item-preview">Juan: nueva fuente encontrada cerca del río</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+            <span class="chat-item-time">10:32</span>
+            <span class="chat-unread">3</span>
+          </div>
+        </div>
+
+        <div class="chat-item" onclick="selectChat(this, 'Alertas Sector Norte', 'group')" data-type="groups">
+          <div class="avatar" style="background:linear-gradient(135deg,var(--danger),#a03030); font-size:.9rem;">⚠️</div>
+          <div class="chat-item-info">
+            <div class="chat-item-name">Alertas Sector Norte</div>
+            <div class="chat-item-preview">Ana: Se reportó baja presión en barrio centro</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+            <span class="chat-item-time">09:15</span>
+            <span class="chat-unread">7</span>
+          </div>
+        </div>
+
+        <div class="chat-item" onclick="selectChat(this, 'Juan Pérez', 'direct')" data-type="direct">
+          <div class="avatar" style="background:linear-gradient(135deg,#4a9cc7,#1a3a5c)">JP</div>
+          <div class="chat-item-info">
+            <div class="chat-item-name">Juan Pérez</div>
+            <div class="chat-item-preview">Hola, ¿ya viste el reporte de la fuente?</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+            <span class="chat-item-time">08:47</span>
+          </div>
+        </div>
+
+        <div class="chat-item" onclick="selectChat(this, 'María López', 'direct')" data-type="direct">
+          <div class="avatar" style="background:linear-gradient(135deg,#5b9e7a,#3d7a57)">ML</div>
+          <div class="chat-item-info">
+            <div class="chat-item-name">María López</div>
+            <div class="chat-item-preview">Gracias por el aviso sobre la contaminación 🙏</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+            <span class="chat-item-time">Ayer</span>
+          </div>
+        </div>
+
+        <div class="chat-item" onclick="selectChat(this, 'Water Seven Bot', 'direct')" data-type="direct">
+          <div class="avatar" style="background:linear-gradient(135deg,var(--navy),#0d2440); font-size:.9rem;">💧</div>
+          <div class="chat-item-info">
+            <div class="chat-item-name">Water Seven Bot</div>
+            <div class="chat-item-preview">¿En qué puedo ayudarte hoy?</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+            <span class="chat-item-time">Ayer</span>
+          </div>
+        </div>
+
+        <div class="chat-item" onclick="selectChat(this, 'Carlos Gómez', 'direct')" data-type="direct">
+          <div class="avatar" style="background:linear-gradient(135deg,#c9864f,#a06030)">CG</div>
+          <div class="chat-item-info">
+            <div class="chat-item-name">Carlos Gómez</div>
+            <div class="chat-item-preview">Las coordenadas ya están en el mapa 📍</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+            <span class="chat-item-time">Lun</span>
+          </div>
+        </div>
+
+        <div class="chat-item" onclick="selectChat(this, 'Grupo Potabilidad', 'group')" data-type="groups">
+          <div class="avatar" style="background:linear-gradient(135deg,var(--green),#3d7a57); font-size:.9rem;">🧪</div>
+          <div class="chat-item-info">
+            <div class="chat-item-name">Grupo Potabilidad</div>
+            <div class="chat-item-preview">Carlos: ¿Cuánto cloro se usa por litro?</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+            <span class="chat-item-time">Dom</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CHAT PRINCIPAL -->
+    <div class="chat-main">
+
+      <div class="chat-header">
+        <button class="icon-btn icon-btn-ghost chat-back-btn" onclick="showSidebar()">←</button>
+        <div class="avatar" style="background:linear-gradient(135deg,var(--blue),var(--navy)); font-size:.9rem;">🏘️</div>
+        <div class="chat-header-info">
+          <h3 id="chatName">Comunidad Vereda El Progreso</h3>
+          <p><span class="status-dot"></span> <span id="chatStatus">24 miembros activos</span></p>
+        </div>
+        <div class="chat-header-actions">
+          <button class="icon-btn icon-btn-ghost" title="Buscar" onclick="showToast('Búsqueda en mensajes 🔍')">🔍</button>
+          <button class="icon-btn icon-btn-ghost" title="Llamada" onclick="showToast('Llamada de voz 📞')">📞</button>
+          <button class="icon-btn icon-btn-ghost" title="Opciones" onclick="showToast('Opciones del chat ⚙️')">⋮</button>
+        </div>
+      </div>
+
+      <!-- MESSAGES -->
+      <div class="chat-messages" id="chatMessages">
+
+        <div class="message-date-divider">
+          <span>Hoy</span>
+        </div>
+
+        <div class="message">
+          <div class="avatar avatar-sm" style="background:linear-gradient(135deg,#4a9cc7,#1a3a5c)">JP</div>
+          <div>
+            <div class="message-name">Juan Pérez</div>
+            <div class="message-bubble">
+              Hola comunidad 👋 acabo de encontrar una fuente de agua limpia cerca del río en el sector de la primavera. ¡El agua tiene muy buen aspecto!
+            </div>
+            <div class="message-time">10:15 AM</div>
+          </div>
+        </div>
+
+        <div class="message">
+          <div class="avatar avatar-sm" style="background:linear-gradient(135deg,#5b9e7a,#3d7a57)">ML</div>
+          <div>
+            <div class="message-name">María López</div>
+            <div class="message-bubble">
+              ¡Qué buena noticia Juan! ¿Puedes compartir las coordenadas exactas? Así la podemos agregar al mapa comunitario 🗺️
+            </div>
+            <div class="message-time">10:18 AM</div>
+          </div>
+        </div>
+
+        <div class="message">
+          <div class="avatar avatar-sm" style="background:linear-gradient(135deg,#4a9cc7,#1a3a5c)">JP</div>
+          <div>
+            <div class="message-name">Juan Pérez</div>
+            <div class="message-bubble message-bubble-map">
+              📍 <strong>Ubicación compartida</strong><br>
+              <span style="font-size:.82rem;opacity:.85;">Sector La Primavera · 4°35'12"N 74°04'45"W</span>
+              <div class="bubble-map">
+                <div class="bubble-map-grid"></div>
+                <div class="bubble-pin"></div>
+              </div>
+            </div>
+            <div class="message-time">10:20 AM</div>
+          </div>
+        </div>
+
+        <div class="message">
+          <div class="avatar avatar-sm" style="background:linear-gradient(135deg,#c9864f,#a06030)">CG</div>
+          <div>
+            <div class="message-name">Carlos Gómez</div>
+            <div class="message-bubble">
+              Ya la agregué al mapa ✅ También voy a reportarla en la aplicación para que quede verificada oficialmente.
+            </div>
+            <div class="message-time">10:24 AM</div>
+          </div>
+        </div>
+
+        <div class="message own">
+          <div>
+            <div class="message-bubble">
+              Perfecto equipo 💪 Voy a ir a verificar la calidad del agua con el kit de prueba esta tarde. Les cuento los resultados.
+            </div>
+            <div class="message-time">10:28 AM ✓✓</div>
+          </div>
+        </div>
+
+        <div class="message">
+          <div class="avatar avatar-sm" style="background:linear-gradient(135deg,#7bbcdc,#4a9cc7)">AT</div>
+          <div>
+            <div class="message-name">Ana Torres</div>
+            <div class="message-bubble">
+              Recuerden también revisar el sector norte. Hay reportes de baja presión desde esta mañana ⚠️ Llamé a la alcaldía y dicen que en 2 horas normalizan.
+            </div>
+            <div class="message-time">10:30 AM</div>
+          </div>
+        </div>
+
+        <div class="message own">
+          <div>
+            <div class="message-bubble">
+              Gracias Ana! Lo tendremos en cuenta. ¿Alguien más ha notado problemas en otras zonas?
+            </div>
+            <div class="message-time">10:32 AM ✓✓</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- INPUT AREA -->
+      <div class="chat-input-area">
+        <button class="icon-btn icon-btn-ghost" title="Adjuntar" onclick="showToast('Adjuntar archivo 📎')">📎</button>
+        <button class="icon-btn icon-btn-ghost" title="Ubicación" onclick="shareLocation()">📍</button>
+        <button class="icon-btn icon-btn-ghost" title="Foto" onclick="showToast('Enviar foto 📷')">📷</button>
+        <input
+          class="chat-input"
+          type="text"
+          id="messageInput"
+          placeholder="Escribe un mensaje..."
+          onkeydown="sendMessage(event)"
+          autocomplete="off"
+        />
+        <button class="icon-btn icon-btn-ghost" title="Emoji" onclick="toggleEmojiPicker()">😊</button>
+        <button class="icon-btn icon-btn-send" id="sendBtn" onclick="sendMessageBtn()" title="Enviar">➤</button>
+      </div>
+
+      <!-- EMOJI PICKER -->
+      <div class="emoji-picker" id="emojiPicker" style="display:none;">
+        <div class="emoji-grid">
+          💧🌊🏞️🗺️📍⚠️✅❌🚨💡🤝👍👋🙏😊😢🎉🌱🌿🔬🧪📊📱💬🔔
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+  let currentChat = 'Comunidad Vereda El Progreso';
+  let emojiOpen = false;
+
+  /* Select chat */
+  function selectChat(el, name, type) {
+    document.querySelectorAll('.chat-item').forEach(i => i.classList.remove('active'));
+    el.classList.add('active');
+    el.querySelector('.chat-unread')?.remove();
+    currentChat = name;
+    document.getElementById('chatName').textContent = name;
+    document.getElementById('chatStatus').textContent =
+      type === 'group' ? '24 miembros activos' : 'En línea';
+    if(window.innerWidth < 768) showMainChat();
+  }
+
+  /* Tabs */
+  document.querySelectorAll('.chat-tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+      document.querySelectorAll('.chat-tab').forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+      const filter = this.dataset.tab;
+      document.querySelectorAll('.chat-item').forEach(item => {
+        if(filter === 'all' || item.dataset.type === filter) {
+          item.style.display = '';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  /* Search */
+  function searchChats(q) {
+    q = q.toLowerCase();
+    document.querySelectorAll('.chat-item').forEach(item => {
+      const name = item.querySelector('.chat-item-name').textContent.toLowerCase();
+      item.style.display = name.includes(q) ? '' : 'none';
+    });
+  }
+
+  /* Send message */
+  function sendMessage(e) {
+    if(e.key === 'Enter') sendMessageBtn();
+  }
+
+  function sendMessageBtn() {
+    const input = document.getElementById('messageInput');
+    const text = input.value.trim();
+    if(!text) return;
+
+    const messages = document.getElementById('chatMessages');
+    const msg = document.createElement('div');
+    msg.className = 'message own';
+    const now = new Date();
+    const time = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
+    msg.innerHTML = `
+      <div>
+        <div class="message-bubble">${escapeHtml(text)}</div>
+        <div class="message-time">${time} AM ✓</div>
+      </div>
+    `;
+    messages.appendChild(msg);
+    input.value = '';
+    messages.scrollTop = messages.scrollHeight;
+
+    // Bot reply
+    if(currentChat === 'Water Seven Bot') {
+      setTimeout(() => {
+        const botReplies = [
+          '¡Entendido! Estoy procesando tu consulta sobre el agua 💧',
+          'Puedo ayudarte a encontrar fuentes cercanas o verificar la calidad del agua.',
+          'Recuerda: si el agua tiene color o mal olor, repórtala en la comunidad ⚠️',
+          '¿Necesitas información sobre cómo purificar agua en casa? 🧪',
+          'El mapa comunitario se actualiza cada hora con nuevos reportes 🗺️'
+        ];
+        const reply = botReplies[Math.floor(Math.random() * botReplies.length)];
+        const botMsg = document.createElement('div');
+        botMsg.className = 'message';
+        botMsg.innerHTML = `
+          <div class="avatar avatar-sm" style="background:linear-gradient(135deg,var(--navy),#0d2440); font-size:.9rem;">💧</div>
+          <div>
+            <div class="message-name">Water Seven Bot</div>
+            <div class="message-bubble">${reply}</div>
+            <div class="message-time">${time} AM</div>
+          </div>
+        `;
+        messages.appendChild(botMsg);
+        messages.scrollTop = messages.scrollHeight;
+      }, 1000);
+    }
+  }
+
+  /* Share location */
+  function shareLocation() {
+    const messages = document.getElementById('chatMessages');
+    const msg = document.createElement('div');
+    msg.className = 'message own';
+    msg.innerHTML = `
+      <div>
+        <div class="message-bubble message-bubble-map">
+          📍 <strong>Ubicación compartida</strong><br>
+          <span style="font-size:.82rem;opacity:.85;">Mi ubicación actual</span>
+          <div class="bubble-map">
+            <div class="bubble-map-grid"></div>
+            <div class="bubble-pin" style="background:var(--amber)"></div>
+          </div>
+        </div>
+        <div class="message-time">ahora ✓</div>
+      </div>
+    `;
+    messages.appendChild(msg);
+    messages.scrollTop = messages.scrollHeight;
+    showToast('Ubicación compartida 📍');
+  }
+
+  /* Emoji */
+  function toggleEmojiPicker() {
+    const picker = document.getElementById('emojiPicker');
+    emojiOpen = !emojiOpen;
+    picker.style.display = emojiOpen ? 'block' : 'none';
+  }
+
+  document.querySelectorAll('.emoji-grid')[0]?.addEventListener('click', function(e) {
+    if(e.target.textContent.trim()) {
+      document.getElementById('messageInput').value += e.target.textContent;
+      toggleEmojiPicker();
+      document.getElementById('messageInput').focus();
+    }
+  });
+
+  document.addEventListener('click', function(e) {
+    const picker = document.getElementById('emojiPicker');
+    if(!picker.contains(e.target) && !e.target.title?.includes('Emoji')) {
+      picker.style.display = 'none';
+      emojiOpen = false;
+    }
+  });
+
+  /* Mobile back */
+  function showSidebar() {
+    document.querySelector('.chat-sidebar').style.display = 'flex';
+    document.querySelector('.chat-main').style.display = 'none';
+  }
+  function showMainChat() {
+    document.querySelector('.chat-sidebar').style.display = 'none';
+    document.querySelector('.chat-main').style.display = 'flex';
+  }
+
+  /* Toast */
+  function showToast(msg, type='success') {
+    const c = document.getElementById('toastContainer');
+    const t = document.createElement('div');
+    t.className = `toast ${type === 'warn' ? 'warn' : ''}`;
+    t.innerHTML = `<span>${type==='warn'?'⚠️':'✅'}</span> ${msg}`;
+    c.appendChild(t);
+    setTimeout(() => t.remove(), 3500);
+  }
+
+  function escapeHtml(text) {
+    return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  /* Scroll to bottom on load */
+  window.addEventListener('load', () => {
+    const m = document.getElementById('chatMessages');
+    m.scrollTop = m.scrollHeight;
+  });
+</script>
+</body>
+</html>

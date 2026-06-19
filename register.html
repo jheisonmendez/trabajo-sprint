@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crear cuenta — Water Seven</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="auth.css"/>
+</head>
+<body>
+
+<!-- MINI NAV -->
+<nav class="auth-navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="logo-icon">💧</div>
+    Water Seven
+  </a>
+  <a href="login.html" class="btn btn-outline" style="font-size:.86rem;">¿Ya tienes cuenta? Inicia sesión</a>
+</nav>
+
+<main class="auth-page">
+
+  <!-- VISUAL PANEL -->
+  <div class="auth-visual">
+    <div class="auth-visual-content">
+      <div class="auth-logo">🌊</div>
+      <h2>Únete a la<br><span class="accent">comunidad</span></h2>
+      <p>Regístrate y empieza a proteger el agua de tu vereda. Juntos hacemos la diferencia.</p>
+
+      <!-- STEPS -->
+      <div class="register-steps">
+        <div class="reg-step">
+          <div class="reg-step-num">1</div>
+          <div class="reg-step-info">
+            <strong>Crea tu cuenta</strong>
+            <span>Solo necesitas tu correo y contraseña</span>
+          </div>
+        </div>
+        <div class="reg-step-line"></div>
+        <div class="reg-step">
+          <div class="reg-step-num">2</div>
+          <div class="reg-step-info">
+            <strong>Configura tu zona</strong>
+            <span>Selecciona tu vereda o municipio</span>
+          </div>
+        </div>
+        <div class="reg-step-line"></div>
+        <div class="reg-step">
+          <div class="reg-step-num">3</div>
+          <div class="reg-step-info">
+            <strong>Empieza a reportar</strong>
+            <span>Comparte fuentes y alertas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-features" style="margin-top:28px;">
+        <div class="auth-feat">
+          <span class="auth-feat-icon">✅</span>
+          <div class="auth-feat-text">
+            <strong>100% gratuito</strong>
+            Sin costos ocultos ni suscripciones
+          </div>
+        </div>
+        <div class="auth-feat">
+          <span class="auth-feat-icon">🔐</span>
+          <div class="auth-feat-text">
+            <strong>Datos seguros</strong>
+            Tu información está protegida
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wave-decor wave-1"></div>
+    <div class="wave-decor wave-2"></div>
+  </div>
+
+  <!-- FORM PANEL -->
+  <div class="auth-form-panel">
+    <div class="auth-form-box">
+
+      <div class="auth-form-top">
+        <h1>Crear cuenta</h1>
+        <p class="auth-sub">
+          ¿Ya tienes cuenta? <a href="login.html">Iniciar sesión</a>
+        </p>
+      </div>
+
+      <!-- PROGRESS BAR -->
+      <div class="form-progress">
+        <div class="progress-bar" id="progressBar" style="width:33%"></div>
+      </div>
+      <div class="step-labels">
+        <span class="step-label active" id="step1-label">Personal</span>
+        <span class="step-label" id="step2-label">Zona</span>
+        <span class="step-label" id="step3-label">Seguridad</span>
+      </div>
+
+      <form class="auth-form" onsubmit="handleRegister(event)">
+
+        <!-- STEP 1: Datos personales -->
+        <div id="step1" class="form-step active-step">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="nombre">Nombre</label>
+              <div class="input-wrapper">
+                <span class="input-icon">👤</span>
+                <input class="form-input input-with-icon" id="nombre" type="text" placeholder="Jheison" required/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="apellido">Apellido</label>
+              <div class="input-wrapper">
+                <span class="input-icon">👤</span>
+                <input class="form-input input-with-icon" id="apellido" type="text" placeholder="Mendez Tombe" required/>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regEmail">Correo electrónico</label>
+            <div class="input-wrapper">
+              <span class="input-icon">✉️</span>
+              <input class="form-input input-with-icon" id="regEmail" type="email" placeholder="jheison@ejemplo.com" required/>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="telefono">Teléfono (opcional)</label>
+            <div class="input-wrapper">
+              <span class="input-icon">📱</span>
+              <input class="form-input input-with-icon" id="telefono" type="tel" placeholder="+57 300 000 0000"/>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block" onclick="nextStep(2)">
+            Continuar →
+          </button>
+        </div>
+
+        <!-- STEP 2: Zona -->
+        <div id="step2" class="form-step" style="display:none;">
+          <div class="form-group">
+            <label class="form-label" for="departamento">Departamento</label>
+            <select class="form-select" id="departamento" required>
+              <option value="">Selecciona un departamento</option>
+              <option>Cundinamarca</option>
+              <option>Antioquia</option>
+              <option>Valle del Cauca</option>
+              <option>Boyacá</option>
+              <option>Nariño</option>
+              <option>Cauca</option>
+              <option>Córdoba</option>
+              <option>Chocó</option>
+              <option>Otro</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="municipio">Municipio</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🏙️</span>
+              <input class="form-input input-with-icon" id="municipio" type="text" placeholder="Tu municipio"/>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="vereda">Zona o vereda</label>
+            <select class="form-select" id="vereda" required>
+              <option value="">Selecciona una zona</option>
+              <option>Vereda El Progreso</option>
+              <option>Sector Norte</option>
+              <option>La Primavera</option>
+              <option>Barrio Centro</option>
+              <option>Río Claro</option>
+              <option>El Manantial</option>
+              <option>Otra</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Tipo de usuario</label>
+            <div class="role-selector">
+              <label class="role-option">
+                <input type="radio" name="role" value="community" checked/>
+                <div class="role-card">
+                  <span class="role-icon">👥</span>
+                  <strong>Comunidad</strong>
+                  <span>Reporto y recibo alertas</span>
+                </div>
+              </label>
+              <label class="role-option">
+                <input type="radio" name="role" value="leader"/>
+                <div class="role-card">
+                  <span class="role-icon">🏛️</span>
+                  <strong>Líder</strong>
+                  <span>Coordino mi comunidad</span>
+                </div>
+              </label>
+              <label class="role-option">
+                <input type="radio" name="role" value="tech"/>
+                <div class="role-card">
+                  <span class="role-icon">🔬</span>
+                  <strong>Técnico</strong>
+                  <span>Verifico fuentes</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-btn-row">
+            <button type="button" class="btn btn-secondary" onclick="nextStep(1)">← Atrás</button>
+            <button type="button" class="btn btn-primary" onclick="nextStep(3)">Continuar →</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Seguridad -->
+        <div id="step3" class="form-step" style="display:none;">
+
+          <div class="form-group">
+            <label class="form-label" for="regPass">Contraseña</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🔒</span>
+              <input
+                class="form-input input-with-icon"
+                id="regPass"
+                type="password"
+                placeholder="Mínimo 8 caracteres"
+                required
+                oninput="checkPassword(this.value)"
+                autocomplete="new-password"
+              />
+              <button type="button" class="input-toggle" id="toggleReg" onclick="togglePassword('regPass','toggleReg')">👁️</button>
+            </div>
+            <!-- PASSWORD STRENGTH -->
+            <div class="password-strength">
+              <div class="strength-bars">
+                <div class="strength-bar" id="s1"></div>
+                <div class="strength-bar" id="s2"></div>
+                <div class="strength-bar" id="s3"></div>
+                <div class="strength-bar" id="s4"></div>
+              </div>
+              <span class="strength-label" id="strengthLabel">Ingresa una contraseña</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="confirmPass">Confirmar contraseña</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🔒</span>
+              <input
+                class="form-input input-with-icon"
+                id="confirmPass"
+                type="password"
+                placeholder="Repite tu contraseña"
+                required
+                autocomplete="new-password"
+              />
+              <button type="button" class="input-toggle" id="toggleConf" onclick="togglePassword('confirmPass','toggleConf')">👁️</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="termsCheck" class="checkbox" required/>
+              <span class="checkbox-custom"></span>
+              Acepto los <a href="#" style="color:var(--blue)">Términos de servicio</a> y la
+              <a href="#" style="color:var(--blue)">Política de privacidad</a>
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="alertsCheck" class="checkbox"/>
+              <span class="checkbox-custom"></span>
+              Quiero recibir alertas de agua en mi zona
+            </label>
+          </div>
+
+          <div class="form-btn-row">
+            <button type="button" class="btn btn-secondary" onclick="nextStep(2)">← Atrás</button>
+            <button type="submit" class="btn btn-primary btn-block" id="registerBtn" style="flex:1;">
+              <span id="regText">Crear mi cuenta</span>
+              <span id="regSpinner" style="display:none;">⏳</span>
+            </button>
+          </div>
+        </div>
+
+      </form>
+
+      <div class="divider" id="socialDivider">
+        <span>o regístrate con</span>
+      </div>
+
+      <div class="social-btns" id="socialBtns">
+        <button class="btn-social" onclick="socialRegister('Google')">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.29-8.16 2.29-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          Google
+        </button>
+        <button class="btn-social" onclick="socialRegister('Facebook')">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#1877F2" d="M48 24C48 10.74 37.26 0 24 0S0 10.74 0 24c0 11.98 8.78 21.9 20.25 23.71V30.94h-6.1V24h6.1v-5.29c0-6.02 3.58-9.34 9.07-9.34 2.63 0 5.38.47 5.38.47v5.92h-3.03c-2.98 0-3.91 1.85-3.91 3.75V24h6.66l-1.07 6.94h-5.59v16.77C39.22 45.9 48 35.98 48 24z"/></svg>
+          Facebook
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+  let currentStep = 1;
+
+  function nextStep(step) {
+    // Validate current step before moving forward
+    if(step > currentStep) {
+      if(currentStep === 1) {
+        const nombre = document.getElementById('nombre').value.trim();
+        const email  = document.getElementById('regEmail').value.trim();
+        if(!nombre || !email) {
+          showToast('Por favor completa nombre y correo', 'error');
+          return;
+        }
+      }
+      if(currentStep === 2) {
+        const dep = document.getElementById('departamento').value;
+        const ver = document.getElementById('vereda').value;
+        if(!dep || !ver) {
+          showToast('Por favor selecciona departamento y zona', 'error');
+          return;
+        }
+      }
+    }
+
+    // Hide all steps
+    document.querySelectorAll('.form-step').forEach(s => s.style.display = 'none');
+    document.getElementById(`step${step}`).style.display = 'block';
+
+    // Update labels
+    document.querySelectorAll('.step-label').forEach(l => l.classList.remove('active', 'done'));
+    for(let i = 1; i < step; i++) {
+      document.getElementById(`step${i}-label`).classList.add('done');
+    }
+    document.getElementById(`step${step}-label`).classList.add('active');
+
+    // Progress bar
+    const pct = step === 1 ? 33 : step === 2 ? 66 : 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+
+    // Hide social buttons on step 2/3
+    const socialDivider = document.getElementById('socialDivider');
+    const socialBtns = document.getElementById('socialBtns');
+    if(step > 1) {
+      socialDivider.style.display = 'none';
+      socialBtns.style.display = 'none';
+    } else {
+      socialDivider.style.display = '';
+      socialBtns.style.display = '';
+    }
+
+    currentStep = step;
+  }
+
+  function handleRegister(e) {
+    e.preventDefault();
+    const pass    = document.getElementById('regPass').value;
+    const confirm = document.getElementById('confirmPass').value;
+    const terms   = document.getElementById('termsCheck').checked;
+    const btn     = document.getElementById('registerBtn');
+    const text    = document.getElementById('regText');
+    const spin    = document.getElementById('regSpinner');
+
+    if(pass !== confirm) { showToast('Las contraseñas no coinciden ❌', 'error'); return; }
+    if(pass.length < 8)  { showToast('La contraseña debe tener al menos 8 caracteres', 'error'); return; }
+    if(!terms)           { showToast('Debes aceptar los términos de servicio', 'error'); return; }
+
+    btn.disabled = true;
+    text.style.display = 'none';
+    spin.style.display = 'inline';
+
+    setTimeout(() => {
+      btn.disabled = false;
+      text.style.display = 'inline';
+      spin.style.display = 'none';
+      showToast('¡Cuenta creada exitosamente! Bienvenido 💧');
+      setTimeout(() => window.location.href = 'index.html', 1800);
+    }, 1600);
+  }
+
+  /* Password strength */
+  function checkPassword(val) {
+    const bars = ['s1','s2','s3','s4'];
+    const label = document.getElementById('strengthLabel');
+    let score = 0;
+    if(val.length >= 8)           score++;
+    if(/[A-Z]/.test(val))         score++;
+    if(/[0-9]/.test(val))         score++;
+    if(/[^A-Za-z0-9]/.test(val))  score++;
+
+    const colors  = ['','#e05555','#c9864f','#4a9cc7','#5b9e7a'];
+    const labels  = ['Ingresa una contraseña','Muy débil','Débil','Buena','Muy fuerte'];
+
+    bars.forEach((id, idx) => {
+      const el = document.getElementById(id);
+      el.style.background = idx < score ? colors[score] : 'var(--gray-300)';
+    });
+    label.textContent = val.length ? labels[score] : labels[0];
+    label.style.color = colors[score] || 'var(--gray-500)';
+  }
+
+  function togglePassword(inputId, btnId) {
+    const input = document.getElementById(inputId);
+    const btn   = document.getElementById(btnId);
+    if(input.type === 'password') {
+      input.type = 'text';
+      btn.textContent = '🙈';
+    } else {
+      input.type = 'password';
+      btn.textContent = '👁️';
+    }
+  }
+
+  function socialRegister(provider) {
+    showToast(`Conectando con ${provider}... 🔗`);
+    setTimeout(() => {
+      showToast('¡Cuenta creada exitosamente! 💧');
+      setTimeout(() => window.location.href = 'index.html', 1200);
+    }, 1500);
+  }
+
+  function showToast(msg, type='success') {
+    const c = document.getElementById('toastContainer');
+    const t = document.createElement('div');
+    t.className = `toast ${type === 'error' ? 'error' : ''}`;
+    t.innerHTML = `<span>${type==='error'?'❌':'✅'}</span> ${msg}`;
+    c.appendChild(t);
+    setTimeout(() => t.remove(), 4000);
+  }
+</script>
+</body>
+</html>

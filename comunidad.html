@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Comunidad — Water Seven</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="comunidad.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-brand">
+    <div class="logo-icon">💧</div>
+    Water Seven
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="comunidad.html" class="active-link">Comunidad</a></li>
+    <li><a href="chat.html">Chat</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="login.html" class="btn btn-outline">Iniciar sesión</a>
+    <a href="register.html" class="btn btn-primary">Registrarse</a>
+  </div>
+</nav>
+
+<main class="page-wrapper">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="page-header-inner">
+      <div>
+        <h1>comunidad</h1>
+        <p>Reportes y alertas de la comunidad para cuidar nuestros recursos más importantes</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-primary" onclick="openPublishModal()">
+          ✏️ Publicar reporte
+        </button>
+      </div>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-filter="all">Todos</button>
+      <button class="filter-tab" data-filter="source">💧 Fuentes</button>
+      <button class="filter-tab" data-filter="alert">⚠️ Alertas</button>
+      <button class="filter-tab" data-filter="info">ℹ️ Información</button>
+    </div>
+  </div>
+
+  <div class="community-layout">
+
+    <!-- FEED -->
+    <div class="feed-column">
+
+      <!-- COMPOSER -->
+      <div class="post-composer">
+        <div class="avatar">JJ</div>
+        <input class="composer-input" type="text" placeholder="¿Qué está pasando en tu comunidad?" readonly onclick="openPublishModal()"/>
+        <button class="btn btn-primary" onclick="openPublishModal()">Publicar</button>
+      </div>
+
+      <!-- POSTS -->
+      <div class="feed" id="feedContainer">
+
+        <article class="post-card" data-type="source">
+          <div class="post-header">
+            <div class="avatar" style="background:linear-gradient(135deg,#4a9cc7,#1a3a5c)">JP</div>
+            <div class="post-meta">
+              <div class="post-author">Juan Pérez</div>
+              <div class="post-time">hace 10 mn</div>
+            </div>
+            <span class="post-type type-source">💧 Nueva fuente</span>
+          </div>
+          <h3 class="post-title">nueva fuente reportada</h3>
+          <p class="post-body">Se encontró una nueva fuente de agua en el sector de la primavera. El agua luce limpia y tiene buen caudal. Coordenadas compartidas en el mapa comunitario.</p>
+          <div class="post-map-preview">
+            <div class="map-mini">
+              <div class="map-mini-grid"></div>
+              <div class="pin-mini pin-blue-mini"></div>
+              <span class="map-mini-label">Sector La Primavera</span>
+            </div>
+          </div>
+          <div class="post-actions">
+            <button class="post-action" onclick="likePost(this)">👍 <span class="like-count">12</span></button>
+            <button class="post-action" onclick="toggleComments(this)">💬 <span>4 comentarios</span></button>
+            <button class="post-action">🔗 Compartir</button>
+            <button class="post-action">🗺️ Ver en mapa</button>
+          </div>
+          <div class="comments-section" style="display:none;">
+            <div class="comment">
+              <div class="avatar avatar-sm">ML</div>
+              <div class="comment-body">
+                <strong>María López</strong>
+                <p>¡Excelente! Ya fui a verificar y efectivamente el agua es potable. ¡Gracias Juan!</p>
+              </div>
+            </div>
+            <div class="comment-input-row">
+              <div class="avatar avatar-sm">JJ</div>
+              <input class="comment-input" type="text" placeholder="Escribe un comentario..." onkeydown="postComment(event, this)"/>
+            </div>
+          </div>
+        </article>
+
+        <article class="post-card" data-type="alert">
+          <div class="post-header">
+            <div class="avatar" style="background:linear-gradient(135deg,#5b9e7a,#3d7a57)">ML</div>
+            <div class="post-meta">
+              <div class="post-author">María López</div>
+              <div class="post-time">hace 25 mn</div>
+            </div>
+            <span class="post-type type-danger">⚠️ Contaminada</span>
+          </div>
+          <h3 class="post-title">agua contaminada</h3>
+          <p class="post-body">El agua en el sector Norte no está en condiciones para el consumo. Se observa color amarillento y olor extraño. Se recomienda NO usar hasta nueva revisión.</p>
+          <div class="alert-banner">
+            <span>🚨</span>
+            <span>Zona de riesgo activa · Sector Norte · Reportado a autoridades</span>
+          </div>
+          <div class="post-actions">
+            <button class="post-action" onclick="likePost(this)">👍 <span class="like-count">28</span></button>
+            <button class="post-action" onclick="toggleComments(this)">💬 <span>9 comentarios</span></button>
+            <button class="post-action">🔗 Compartir</button>
+            <button class="post-action" style="color:var(--danger)">🚨 Escalar alerta</button>
+          </div>
+          <div class="comments-section" style="display:none;">
+            <div class="comment-input-row">
+              <div class="avatar avatar-sm">JJ</div>
+              <input class="comment-input" type="text" placeholder="Escribe un comentario..." onkeydown="postComment(event, this)"/>
+            </div>
+          </div>
+        </article>
+
+        <article class="post-card" data-type="source">
+          <div class="post-header">
+            <div class="avatar" style="background:linear-gradient(135deg,#c9864f,#a06030)">CG</div>
+            <div class="post-meta">
+              <div class="post-author">Carlos Gómez</div>
+              <div class="post-time">hace 1 hora</div>
+            </div>
+            <span class="post-type type-source">💧 Nueva fuente</span>
+          </div>
+          <h3 class="post-title">nueva fuente disponible</h3>
+          <p class="post-body">Hay una nueva fuente de agua cerca del río para uso comunitario. Ideal para riego y uso doméstico. La alcaldía ya fue notificada para su certificación.</p>
+          <div class="post-actions">
+            <button class="post-action" onclick="likePost(this)">👍 <span class="like-count">7</span></button>
+            <button class="post-action" onclick="toggleComments(this)">💬 <span>2 comentarios</span></button>
+            <button class="post-action">🔗 Compartir</button>
+            <button class="post-action">🗺️ Ver en mapa</button>
+          </div>
+          <div class="comments-section" style="display:none;">
+            <div class="comment-input-row">
+              <div class="avatar avatar-sm">JJ</div>
+              <input class="comment-input" type="text" placeholder="Escribe un comentario..." onkeydown="postComment(event, this)"/>
+            </div>
+          </div>
+        </article>
+
+        <article class="post-card" data-type="alert">
+          <div class="post-header">
+            <div class="avatar" style="background:linear-gradient(135deg,#7bbcdc,#4a9cc7)">AT</div>
+            <div class="post-meta">
+              <div class="post-author">Ana Torres</div>
+              <div class="post-time">hace 2 horas</div>
+            </div>
+            <span class="post-type type-alert">⚠️ Baja presión</span>
+          </div>
+          <h3 class="post-title">Baja presión de agua</h3>
+          <p class="post-body">Se ha reportado baja presión de agua en varias casas del barrio centro. El servicio de acueducto ya fue contactado y esperan resolver en las próximas horas.</p>
+          <div class="post-actions">
+            <button class="post-action" onclick="likePost(this)">👍 <span class="like-count">15</span></button>
+            <button class="post-action" onclick="toggleComments(this)">💬 <span>6 comentarios</span></button>
+            <button class="post-action">🔗 Compartir</button>
+          </div>
+          <div class="comments-section" style="display:none;">
+            <div class="comment-input-row">
+              <div class="avatar avatar-sm">JJ</div>
+              <input class="comment-input" type="text" placeholder="Escribe un comentario..." onkeydown="postComment(event, this)"/>
+            </div>
+          </div>
+        </article>
+
+        <article class="post-card" data-type="info">
+          <div class="post-header">
+            <div class="avatar" style="background:linear-gradient(135deg,#1a3a5c,#0d2440)">WS</div>
+            <div class="post-meta">
+              <div class="post-author">Water Seven</div>
+              <div class="post-time">hace 3 horas</div>
+            </div>
+            <span class="post-type type-info">ℹ️ Consejo</span>
+          </div>
+          <h3 class="post-title">Consejo del día: ahorra el agua</h3>
+          <p class="post-body">Cuida el agua hoy para tener un mejor mañana. Recuerda cerrar el grifo mientras te cepillas los dientes y reutiliza el agua de cocción para regar plantas.</p>
+          <div class="tip-highlight">
+            💡 Cerrar el grifo al cepillarte ahorra hasta <strong>6 litros por minuto</strong>
+          </div>
+          <div class="post-actions">
+            <button class="post-action" onclick="likePost(this)">👍 <span class="like-count">43</span></button>
+            <button class="post-action" onclick="toggleComments(this)">💬 <span>11 comentarios</span></button>
+            <button class="post-action">🔗 Compartir</button>
+          </div>
+          <div class="comments-section" style="display:none;">
+            <div class="comment-input-row">
+              <div class="avatar avatar-sm">JJ</div>
+              <input class="comment-input" type="text" placeholder="Escribe un comentario..." onkeydown="postComment(event, this)"/>
+            </div>
+          </div>
+        </article>
+
+      </div><!-- /feed -->
+    </div><!-- /feed-column -->
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="sidebar-card">
+        <h3>📊 Estadísticas</h3>
+        <div class="stat-row">
+          <span class="stat-row-label">👥 Miembros activos</span>
+          <span class="stat-row-val">128</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-row-label">💧 Fuentes reportadas</span>
+          <span class="stat-row-val">24</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-row-label">🚨 Alertas activas</span>
+          <span class="stat-row-val" style="color:var(--danger)">15</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-row-label">✅ Alertas resueltas</span>
+          <span class="stat-row-val" style="color:var(--green)">87</span>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>🗺️ Mapa rápido</h3>
+        <div class="sidebar-map">
+          <div class="sidebar-map-grid"></div>
+          <div class="sidebar-pin" style="top:35%;left:40%;background:var(--green)"></div>
+          <div class="sidebar-pin" style="top:55%;left:65%;background:var(--blue)"></div>
+          <div class="sidebar-pin" style="top:25%;left:60%;background:var(--danger)"></div>
+          <div class="sidebar-map-label">3 fuentes activas</div>
+        </div>
+        <a href="#" class="btn btn-primary" style="width:100%;margin-top:12px;justify-content:center;">
+          Ver mapa completo
+        </a>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-label">💡 Consejo del día</div>
+        <div class="tip-text">Cuida el agua hoy para tener un mejor mañana. Pequeñas acciones diarias generan grandes cambios para tu comunidad.</div>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>👥 Miembros recientes</h3>
+        <div class="members-list">
+          <div class="member-item">
+            <div class="avatar avatar-sm" style="background:linear-gradient(135deg,#4a9cc7,#1a3a5c)">JP</div>
+            <span>Juan Pérez</span>
+          </div>
+          <div class="member-item">
+            <div class="avatar avatar-sm" style="background:linear-gradient(135deg,#5b9e7a,#3d7a57)">ML</div>
+            <span>María López</span>
+          </div>
+          <div class="member-item">
+            <div class="avatar avatar-sm" style="background:linear-gradient(135deg,#c9864f,#a06030)">CG</div>
+            <span>Carlos Gómez</span>
+          </div>
+          <div class="member-item">
+            <div class="avatar avatar-sm" style="background:linear-gradient(135deg,#7bbcdc,#4a9cc7)">AT</div>
+            <span>Ana Torres</span>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </div><!-- /community-layout -->
+
+</main>
+
+<!-- MODAL PUBLICAR -->
+<div class="modal-overlay" id="publishModal" style="display:none;">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Crear reporte</h2>
+      <button class="modal-close" onclick="closePublishModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Tipo de reporte</label>
+        <div class="type-selector">
+          <button class="type-btn active" data-t="source" onclick="selectType(this)">💧 Nueva fuente</button>
+          <button class="type-btn" data-t="alert" onclick="selectType(this)">⚠️ Alerta</button>
+          <button class="type-btn" data-t="info" onclick="selectType(this)">ℹ️ Información</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Título</label>
+        <input class="form-input" id="postTitle" type="text" placeholder="Ej: Nueva fuente en el sector norte"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Descripción</label>
+        <textarea class="form-input" id="postBody" rows="4" placeholder="Describe la situación con el mayor detalle posible..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Zona o vereda</label>
+        <select class="form-select" id="postZone">
+          <option value="">Selecciona una zona</option>
+          <option>Vereda El Progreso</option>
+          <option>Sector Norte</option>
+          <option>La Primavera</option>
+          <option>Barrio Centro</option>
+          <option>Río Claro</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closePublishModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="publishPost()">Publicar reporte</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+  let activeFilter = 'all';
+  let selectedType = 'source';
+
+  /* Filter tabs */
+  document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+      activeFilter = this.dataset.filter;
+      filterPosts();
+    });
+  });
+
+  function filterPosts() {
+    document.querySelectorAll('.post-card').forEach(card => {
+      if(activeFilter === 'all' || card.dataset.type === activeFilter) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  /* Like */
+  function likePost(btn) {
+    const count = btn.querySelector('.like-count');
+    const liked = btn.classList.toggle('liked');
+    count.textContent = parseInt(count.textContent) + (liked ? 1 : -1);
+    btn.style.color = liked ? 'var(--blue)' : '';
+  }
+
+  /* Comments */
+  function toggleComments(btn) {
+    const card = btn.closest('.post-card');
+    const section = card.querySelector('.comments-section');
+    section.style.display = section.style.display === 'none' ? 'block' : 'none';
+  }
+
+  function postComment(e, input) {
+    if(e.key !== 'Enter' || !input.value.trim()) return;
+    const section = input.closest('.comments-section');
+    const comment = document.createElement('div');
+    comment.className = 'comment';
+    comment.innerHTML = `
+      <div class="avatar avatar-sm" style="background:linear-gradient(135deg,var(--blue),var(--navy))">JJ</div>
+      <div class="comment-body"><strong>Jheison Julian</strong><p>${input.value}</p></div>
+    `;
+    section.insertBefore(comment, input.closest('.comment-input-row'));
+    input.value = '';
+    showToast('Comentario publicado ✅');
+  }
+
+  /* Publish modal */
+  function openPublishModal() {
+    document.getElementById('publishModal').style.display = 'flex';
+  }
+  function closePublishModal() {
+    document.getElementById('publishModal').style.display = 'none';
+  }
+  document.getElementById('publishModal').addEventListener('click', function(e) {
+    if(e.target === this) closePublishModal();
+  });
+
+  function selectType(btn) {
+    document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedType = btn.dataset.t;
+  }
+
+  function publishPost() {
+    const title = document.getElementById('postTitle').value.trim();
+    const body  = document.getElementById('postBody').value.trim();
+    const zone  = document.getElementById('postZone').value;
+    if(!title || !body) { showToast('Completa título y descripción','warn'); return; }
+
+    const typeMap = {
+      source: { label:'💧 Nueva fuente', cls:'type-source' },
+      alert:  { label:'⚠️ Alerta',       cls:'type-danger' },
+      info:   { label:'ℹ️ Info',          cls:'type-info' }
+    };
+    const t = typeMap[selectedType];
+
+    const card = document.createElement('article');
+    card.className = 'post-card';
+    card.dataset.type = selectedType;
+    card.innerHTML = `
+      <div class="post-header">
+        <div class="avatar" style="background:linear-gradient(135deg,var(--blue),var(--navy))">JJ</div>
+        <div class="post-meta">
+          <div class="post-author">Jheison Julian</div>
+          <div class="post-time">ahora mismo${zone ? ' · '+zone : ''}</div>
+        </div>
+        <span class="post-type ${t.cls}">${t.label}</span>
+      </div>
+      <h3 class="post-title">${title}</h3>
+      <p class="post-body">${body}</p>
+      <div class="post-actions">
+        <button class="post-action" onclick="likePost(this)">👍 <span class="like-count">0</span></button>
+        <button class="post-action" onclick="toggleComments(this)">💬 <span>0 comentarios</span></button>
+        <button class="post-action">🔗 Compartir</button>
+      </div>
+      <div class="comments-section" style="display:none;">
+        <div class="comment-input-row">
+          <div class="avatar avatar-sm">JJ</div>
+          <input class="comment-input" type="text" placeholder="Escribe un comentario..." onkeydown="postComment(event, this)"/>
+        </div>
+      </div>
+    `;
+
+    const feed = document.getElementById('feedContainer');
+    feed.insertBefore(card, feed.firstChild);
+
+    closePublishModal();
+    document.getElementById('postTitle').value = '';
+    document.getElementById('postBody').value  = '';
+    showToast('Reporte publicado exitosamente 💧');
+  }
+
+  /* Toast */
+  function showToast(msg, type='success') {
+    const c = document.getElementById('toastContainer');
+    const t = document.createElement('div');
+    t.className = `toast ${type === 'warn' ? 'warn' : ''}`;
+    t.innerHTML = `<span>${type==='warn'?'⚠️':'✅'}</span> ${msg}`;
+    c.appendChild(t);
+    setTimeout(() => t.remove(), 4000);
+  }
+</script>
+</body>
+</html>
